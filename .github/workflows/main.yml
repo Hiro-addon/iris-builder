@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: VolmitSoftware/Iris
-          ref: 1bc7843
+          ref: 1bc7843a5251ba4ac85817969b0e1855efb3ed75
           path: Iris
 
       - name: Set up Java 25
