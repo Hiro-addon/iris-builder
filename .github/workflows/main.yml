@@ -1,0 +1,40 @@
+
+name: Build Iris Paper Plugin
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Iris source
+        uses: actions/checkout@v4
+        with:
+          repository: VolmitSoftware/Iris
+          ref: 1bc7843
+          path: Iris
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Build Paper plugin
+        working-directory: Iris
+        run: |
+          chmod +x gradlew
+          ./gradlew buildBukkit --no-daemon
+
+      - name: Upload Paper plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Iris-Paper-JAR
+          path: Iris/**/build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 7
