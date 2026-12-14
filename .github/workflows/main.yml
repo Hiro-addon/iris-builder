@@ -10,31 +10,30 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout Iris source
+      - name: Checkout Iris
         uses: actions/checkout@v4
         with:
           repository: VolmitSoftware/Iris
           ref: 1bc7843a5251ba4ac85817969b0e1855efb3ed75
           path: Iris
 
-      - name: Set up Java 25
-        uses: actions/setup-java@v4
+      - name: Setup Java 25
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
 
-      - name: Build Paper plugin
+      - name: Build Bukkit plugin
         working-directory: Iris
         run: |
           chmod +x gradlew
-                    ./gradlew buildBukkit --no-daemon --no-parallel
+          ./gradlew buildBukkit --no-daemon --no-parallel
 
-      - name: Upload Paper plugin
+      - name: Upload Iris plugin
         uses: actions/upload-artifact@v4
         with:
           name: Iris-Paper-JAR
-          path: Iris/**/build/libs/*.jar
+          path: Iris/build/libs/*.jar
           if-no-files-found: error
           retention-days: 7
