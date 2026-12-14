@@ -29,7 +29,7 @@ jobs:
         working-directory: Iris
         run: |
           chmod +x gradlew
-          ./gradlew buildBukkit --no-daemon
+                    ./gradlew buildBukkit --no-daemon --no-parallel
 
       - name: Upload Paper plugin
         uses: actions/upload-artifact@v4
